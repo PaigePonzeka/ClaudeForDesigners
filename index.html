@@ -260,6 +260,103 @@
       color: var(--bb-200);
     }
 
+    /* Resources band */
+    .resources-band {
+      background: var(--white);
+      border-bottom: 1px solid var(--border-default);
+      padding: 2.5rem 24px 3rem;
+    }
+
+    .resources-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .resources-band h2 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin: 0 0 1rem;
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .resource-card {
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.15s, transform 0.15s;
+      background: var(--white);
+    }
+
+    .resource-card:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.09);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .resource-card__accent { height: 4px; }
+    .resource-card__accent--blue   { background: var(--bb-400); }
+    .resource-card__accent--lagoon { background: var(--lagoon-400); }
+    .resource-card__accent--amber  { background: var(--amber-600); }
+
+    .resource-card__body {
+      padding: 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .resource-card__badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      width: fit-content;
+      margin-bottom: 0.5rem;
+    }
+    .resource-card__badge--blue   { background: var(--bb-50);      color: var(--bb-600); }
+    .resource-card__badge--lagoon { background: var(--lagoon-25);  color: var(--lagoon-900); }
+    .resource-card__badge--amber  { background: var(--amber-50);   color: var(--amber-900); }
+    .resource-card__badge--gray   { background: var(--gray-100);   color: var(--gray-600); }
+
+    .resource-card__title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0 0 0.35rem;
+    }
+
+    .resource-card__desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin: 0 0 0.75rem;
+      flex: 1;
+    }
+
+    .resource-card__link {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--color-brand-link);
+    }
+
+    .resource-card--current { background: var(--gray-50); }
+    .resource-card--current .resource-card__link { color: var(--text-muted); }
+
     /* Responsive nav */
     @media (max-width: 768px) {
       .nav-links {
@@ -270,6 +367,11 @@
       .phase-cards { grid-template-columns: 1fr; }
       .recipe-cards { grid-template-columns: 1fr; }
       .mini-cards   { grid-template-columns: 1fr; }
+      .resource-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .resource-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -279,22 +381,7 @@
      STICKY NAVIGATION
      ============================================================ -->
 <nav class="site-nav" aria-label="Main navigation">
-  <div class="nav-inner">
-    <div class="nav-logo">Claude Code <span>for Designers</span></div>
-    <ul class="nav-links" role="list">
-      <li><a href="#what-is">What Is It</a></li>
-      <li><a href="#how-different">Differences</a></li>
-      <li><a href="#workflow">Workflow</a></li>
-      <li><a href="#claude-md">CLAUDE.md</a></li>
-      <li><a href="#planning-files">Planning Files</a></li>
-      <li><a href="#checkpoint">Checkpoint</a></li>
-      <li><a href="#prompts">Prompts</a></li>
-      <li><a href="#commands">Commands</a></li>
-      <li><a href="#pitfalls">Pitfalls</a></li>
-      <li><a href="#exercise">Exercise</a></li>
-      <li><a href="#next-steps">Next Steps</a></li>
-    </ul>
-  </div>
+  
 </nav>
 
 <!-- ============================================================
@@ -306,9 +393,62 @@
   <p class="hero__subtitle">Planning Complex Projects with AI-Driven Markdown Workflows — A Practical Training Guide</p>
   <div class="hero__actions">
     <a href="#what-is" class="btn btn--primary">Start Reading</a>
-    <a href="slides.html" class="btn btn--ghost">View Slides →</a>
+    <a href="slides.html" class="btn btn--ghost">Concept Slides →</a>
+    <a href="demo-guide.html" class="btn btn--ghost">Demo Guide →</a>
   </div>
 </header>
+
+<!-- ============================================================
+     WORKSHOP MATERIALS INDEX
+     ============================================================ -->
+<section class="resources-band" aria-labelledby="resources-heading">
+  <div class="resources-inner">
+    <h2 id="resources-heading">Workshop Materials</h2>
+    <div class="resource-grid">
+
+      <a href="index.html" class="resource-card resource-card--current">
+        <div class="resource-card__accent resource-card__accent--blue"></div>
+        <div class="resource-card__body">
+          <span class="resource-card__badge resource-card__badge--blue">Training Guide</span>
+          <div class="resource-card__title">Training Reference</div>
+          <p class="resource-card__desc">Full written guide covering the Plan → Execute → Review workflow, CLAUDE.md, planning files, prompt recipes, common pitfalls, and a hands-on exercise. Best read before or after the workshop.</p>
+          <span class="resource-card__link">You are here</span>
+        </div>
+      </a>
+
+      <a href="slides.html" class="resource-card">
+        <div class="resource-card__accent resource-card__accent--blue"></div>
+        <div class="resource-card__body">
+          <span class="resource-card__badge resource-card__badge--blue">Slide Deck</span>
+          <div class="resource-card__title">Concept Slides</div>
+          <p class="resource-card__desc">22-slide presentation deck covering core concepts — the Plan, Execute, Review workflow, CLAUDE.md, planning files, and checkpoint pattern. Used during the workshop introduction.</p>
+          <span class="resource-card__link">Open slides.html →</span>
+        </div>
+      </a>
+
+      <a href="demo-guide.html" class="resource-card">
+        <div class="resource-card__accent resource-card__accent--lagoon"></div>
+        <div class="resource-card__body">
+          <span class="resource-card__badge resource-card__badge--lagoon">Demo Guide</span>
+          <div class="resource-card__title">Live Demo Walkthrough</div>
+          <p class="resource-card__desc">14-slide audience-facing guide for the 20-minute live demo. Covers all 4 stages: Create &amp; Plan, Build &amp; Preview, Commit to GitHub, and Share Your Work. Includes prompt templates and a quick reference.</p>
+          <span class="resource-card__link">Open demo-guide.html →</span>
+        </div>
+      </a>
+
+      <a href="demo-instructions.md" class="resource-card">
+        <div class="resource-card__accent resource-card__accent--amber"></div>
+        <div class="resource-card__body">
+          <span class="resource-card__badge resource-card__badge--amber">Instructor Only</span>
+          <div class="resource-card__title">Demo Script</div>
+          <p class="resource-card__desc">Step-by-step presenter guide for the live demo — what to type at each step, recovery prompts for when things go off-script, key talking points to weave in, and post-demo Q&amp;A starters.</p>
+          <span class="resource-card__link">Open demo-instructions.md →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
 
 <!-- ============================================================
      MAIN CONTENT
@@ -925,8 +1065,9 @@ review before we continue."</div>
 <footer class="site-footer">
   <p>Claude Code for Designers · Yext Design Team · March 2026</p>
   <p style="margin-top: 0.4rem;">
-    <a href="slides.html">View as Slides</a> &nbsp;·&nbsp;
-    <a href="demo-instructions.md">Instructor Demo Script</a>
+    <a href="slides.html">Concept Slides</a> &nbsp;·&nbsp;
+    <a href="demo-guide.html">Demo Guide</a> &nbsp;·&nbsp;
+    <a href="demo-instructions.md">Instructor Script</a>
   </p>
 </footer>
 
