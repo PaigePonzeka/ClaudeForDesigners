@@ -27,11 +27,10 @@ No coding background required to follow along with the demo. The workshop starts
 ## Project Files
 
 | File | Purpose |
-|---|---|
+| --- | --- |
 | `index.html` | Full training reference guide — workflow, CLAUDE.md, planning files, prompt recipes, common pitfalls, and a hands-on exercise |
 | `slides.html` | 22-slide concept deck — used during the workshop introduction to present core ideas |
 | `demo-guide.html` | 14-slide live demo walkthrough — shown to the audience during the 20-minute demo (Create → Plan → Build → Commit → Share) |
-| `demo-instructions.md` | Instructor-only script — step-by-step presenter guide with prompts to type, talking points, and recovery prompts |
 | `styles.css` | Shared design system — CSS custom properties (color tokens, typography, layout) used across all HTML files |
 
 ---
@@ -76,4 +75,4 @@ All HTML files share a common design language defined in `styles.css`:
 
 ---
 
-*Prepared for the Yext Design Team · March 2026*
+Prepared for the Yext Design Team · March 2026
