@@ -1,0 +1,55 @@
+{
+  "design_system": "Color Palette",
+  "colors": {
+    "gray": [
+      { "name": "Gray 1000", "hex": "#1A1B1C" },
+      { "name": "Gray 900", "hex": "#373F45" },
+      { "name": "Gray 600", "hex": "#959D9F" },
+      { "name": "Gray 400", "hex": "#CCD2D4" },
+      { "name": "Gray 200", "hex": "#DEE0E2" },
+      { "name": "Gray 100", "hex": "#EEEFF0" },
+      { "name": "Gray 50", "hex": "#F9FAFA" },
+      { "name": "White", "hex": "#FFFFFF" }
+    ],
+    "bluebell": [
+      { "name": "Bluebell 1000", "hex": "#202945" },
+      { "name": "Bluebell 900", "hex": "#26376E" },
+      { "name": "Bluebell 600", "hex": "#2E48A1" },
+      { "name": "Bluebell 400", "hex": "#3961E8" },
+      { "name": "Bluebell 200", "hex": "#6E8BED" },
+      { "name": "Bluebell 100", "hex": "#A6B6ED" },
+      { "name": "Bluebell 50", "hex": "#D3DBF6" },
+      { "name": "Bluebell 25", "hex": "#F7F9FE" }
+    ],
+    "lagoon": [
+      { "name": "Lagoon 1000", "hex": "#08464E" },
+      { "name": "Lagoon 900", "hex": "#006673" },
+      { "name": "Lagoon 600", "hex": "#0099B5" },
+      { "name": "Lagoon 400", "hex": "#00BDE2" },
+      { "name": "Lagoon 200", "hex": "#71DFF7" },
+      { "name": "Lagoon 100", "hex": "#ACECFB" },
+      { "name": "Lagoon 50", "hex": "#E0F8FE" },
+      { "name": "Lagoon 25", "hex": "#F0FBFF" }
+    ],
+    "green": [
+      { "name": "Green 1000", "hex": "#1F4125" },
+      { "name": "Green 900", "hex": "#24662F" },
+      { "name": "Green 600", "hex": "#2A953B" },
+      { "name": "Green 400", "hex": "#32D74B" },
+      { "name": "Green 200", "hex": "#6FE180" },
+      { "name": "Green 100", "hex": "#A3E5AE" },
+      { "name": "Green 50", "hex": "#D1F3D7" },
+      { "name": "Green 25", "hex": "#F7FDF8" }
+    ],
+    "amber": [
+      { "name": "Amber 1000", "hex": "#513C13" },
+      { "name": "Amber 900", "hex": "#9F731C" },
+      { "name": "Amber 600", "hex": "#D5A139" },
+      { "name": "Amber 400", "hex": "#E8C06F" },
+      { "name": "Amber 200", "hex": "#F5D594" },
+      { "name": "Amber 100", "hex": "#F9E9C6" },
+      { "name": "Amber 50", "hex": "#F9F4E9" },
+      { "name": "Amber 25", "hex": "#F7F5F1" }
+    ]
+  }
+}

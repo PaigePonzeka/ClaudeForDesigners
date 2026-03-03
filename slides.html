@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Code for Designers — Slides</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ============================================================
+       Slide Deck — Page Shell
+       ============================================================ */
+    html, body {
+      margin: 0; padding: 0;
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background: var(--bb-1000);
+    }
+
+    .swiper {
+      width: 100%;
+      height: 100vh;
+    }
+
+    .swiper-slide {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Navigation buttons */
+    .swiper-button-prev,
+    .swiper-button-next {
+      --swiper-navigation-color: var(--bb-200);
+      --swiper-navigation-size: 20px;
+      background: rgba(0,0,0,0.3);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      backdrop-filter: blur(4px);
+    }
+
+    .swiper-button-prev::after,
+    .swiper-button-next::after {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    /* Pagination fraction */
+    .swiper-pagination {
+      bottom: 14px !important;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--bb-200);
+      font-family: var(--font-sans);
+    }
+
+    /* Keyboard hint */
+    .key-hint {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.3);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Back to guide link */
+    .back-link {
+      position: fixed;
+      top: 14px;
+      left: 16px;
+      z-index: 200;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .back-link:hover { color: var(--white); text-decoration: none; }
+
+    /* ============================================================
+       Slide Types
+       ============================================================ */
+
+    /* ---- TITLE SLIDE ---- */
+    .slide-title {
+      background: var(--bb-1000);
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 80px 80px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-title::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 80%, rgba(57,97,232,0.25) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 20%, rgba(46,72,161,0.3) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .slide-title .title-eyebrow {
+      font-size: clamp(0.65rem, 1.5vw, 0.8rem);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bb-200);
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .slide-title h1 {
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .slide-title .title-sub {
+      font-size: clamp(1rem, 2.2vw, 1.3rem);
+      color: var(--bb-100);
+      max-width: 520px;
+      line-height: 1.5;
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    .slide-title .title-meta {
+      font-size: 0.85rem;
+      color: var(--bb-200);
+      position: relative;
+    }
+
+    /* ---- SECTION HEADER SLIDE ---- */
+    .slide-section-header {
+      background: var(--bb-900);
+      justify-content: center;
+      align-items: flex-start;
+      padding: 80px 80px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-section-header::before {
+      content: attr(data-num);
+      position: absolute;
+      right: 60px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: clamp(120px, 25vw, 200px);
+      font-weight: 900;
+      line-height: 1;
+      color: var(--bb-1000);
+      opacity: 0.6;
+      letter-spacing: -0.04em;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .slide-section-header .section-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bb-200);
+      margin-bottom: 0.75rem;
+    }
+
+    .slide-section-header h2 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      max-width: 620px;
+      margin-bottom: 0;
+    }
+
+    /* ---- CONTENT SLIDE ---- */
+    .slide-content {
+      background: var(--gray-50);
+      flex-direction: column;
+    }
+
+    .slide-content .slide-header {
+      background: var(--bb-1000);
+      padding: 44px 48px 16px;
+      flex-shrink: 0;
+    }
+
+    .slide-content .slide-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+      color: var(--white);
+      margin: 0;
+    }
+
+    .slide-content .slide-header .slide-section-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--bb-200);
+      margin-bottom: 0.25rem;
+    }
+
+    .slide-body {
+      flex: 1;
+      padding: 24px 48px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .slide-body p {
+      font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* ---- CALLOUT SLIDE ---- */
+    .slide-callout {
+      background: var(--amber-50);
+      justify-content: center;
+      align-items: center;
+      padding: 80px 100px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide-callout::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 6px;
+      background: var(--amber-400);
+    }
+
+    .slide-callout .callout-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber-900);
+      margin-bottom: 1rem;
+    }
+
+    .slide-callout .callout-quote {
+      font-size: clamp(1.6rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--amber-1000);
+      line-height: 1.35;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .slide-callout .callout-attribution {
+      margin-top: 2rem;
+      font-size: 1rem;
+      color: var(--amber-900);
+      text-align: center;
+    }
+
+    /* ---- DARK CODE SLIDE ---- */
+    .slide-dark-code {
+      background: var(--gray-1000);
+      flex-direction: column;
+    }
+
+    .slide-dark-code .slide-header {
+      padding: 44px 48px 16px;
+      flex-shrink: 0;
+    }
+
+    .slide-dark-code .slide-header h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin: 0;
+    }
+
+    .slide-dark-code .slide-header .slide-section-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--bb-200);
+      margin-bottom: 0.2rem;
+    }
+
+    .slide-dark-code .slide-body {
+      padding: 24px 48px 40px;
+    }
+
+    .slide-dark-code .code-block {
+      font-size: clamp(0.65rem, 1.3vw, 0.8rem);
+      margin: 0;
+      border-radius: var(--radius-md);
+      max-height: calc(100vh - 160px);
+      overflow-y: auto;
+    }
+
+    /* ============================================================
+       Slide-specific content components
+       ============================================================ */
+
+    /* Comparison table in slides */
+    .slide-comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: clamp(0.8rem, 1.6vw, 0.95rem);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .slide-comparison-table th {
+      background: var(--bb-1000);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      text-align: left;
+    }
+
+    .slide-comparison-table td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      background: var(--white);
+    }
+
+    .slide-comparison-table tr:last-child td { border-bottom: none; }
+
+    .slide-comparison-table tr.highlight td {
+      background: var(--bb-25);
+      border-left: 3px solid var(--bb-400);
+      font-weight: 600;
+      color: var(--bb-900);
+    }
+
+    /* Slide phase cards */
+    .slide-phase-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .slide-phase-card {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-default);
+    }
+
+    .slide-phase-card__header {
+      padding: 12px 16px;
+      color: var(--white);
+      font-weight: 700;
+      font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+    }
+
+    .slide-phase-card--plan .slide-phase-card__header    { background: var(--bb-600); }
+    .slide-phase-card--execute .slide-phase-card__header { background: var(--lagoon-600); }
+    .slide-phase-card--review .slide-phase-card__header  { background: var(--amber-900); }
+
+    .slide-phase-card__body {
+      background: var(--white);
+      padding: 14px 16px;
+    }
+
+    .slide-phase-card__row { margin-bottom: 10px; }
+    .slide-phase-card__row:last-child { margin-bottom: 0; }
+
+    .slide-phase-card__label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .slide-phase-card__text {
+      font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* Slide step indicators */
+    .slide-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .slide-step {
+      background: var(--white);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      position: relative;
+    }
+
+    .slide-step__num {
+      width: 28px;
+      height: 28px;
+      background: var(--bb-400);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .slide-step__text {
+      font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* Recipe cards in slides */
+    .slide-recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .slide-recipe {
+      background: var(--bb-25);
+      border: 1px solid var(--bb-100);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .slide-recipe__title {
+      font-weight: 700;
+      font-size: clamp(0.9rem, 1.6vw, 1rem);
+      color: var(--bb-900);
+      margin-bottom: 4px;
+    }
+
+    .slide-recipe__desc {
+      font-size: clamp(0.8rem, 1.4vw, 0.9rem);
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Two-column layout for commands + pitfalls */
+    .slide-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .slide-col-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--bb-600);
+      margin-bottom: 8px;
+    }
+
+    .slide-mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: clamp(0.7rem, 1.2vw, 0.8rem);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .slide-mini-table th {
+      background: var(--bb-1000);
+      color: var(--white);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+
+    .slide-mini-table td {
+      padding: 0.45rem 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      background: var(--white);
+      vertical-align: top;
+    }
+
+    .slide-mini-table tr:last-child td { border-bottom: none; }
+    .slide-mini-table tr:nth-child(even) td { background: var(--gray-50); }
+
+    /* CLAUDE.md context cards in slide */
+    .slide-context-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .slide-context-card {
+      background: var(--white);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .slide-context-card__num {
+      width: 26px;
+      height: 26px;
+      background: var(--bb-600);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .slide-context-card__label {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--bb-900);
+      margin-bottom: 4px;
+    }
+
+    .slide-context-card__text {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Stat highlight */
+    .slide-stat {
+      background: var(--bb-1000);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 24px 32px;
+      text-align: center;
+      max-width: 380px;
+    }
+
+    .slide-stat__number {
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 900;
+      line-height: 1;
+      color: var(--bb-50);
+      margin-bottom: 0.25rem;
+    }
+
+    .slide-stat__label {
+      font-size: clamp(0.85rem, 1.8vw, 1rem);
+      color: var(--bb-200);
+    }
+
+    /* Mini-cards in slide */
+    .slide-mini-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .slide-mini-card {
+      background: var(--bb-25);
+      border: 1px solid var(--bb-100);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .slide-mini-card__title {
+      font-weight: 700;
+      font-size: clamp(0.9rem, 1.6vw, 1rem);
+      color: var(--bb-900);
+      margin-bottom: 6px;
+    }
+
+    .slide-mini-card__text {
+      font-size: clamp(0.8rem, 1.4vw, 0.875rem);
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Slide tip */
+    .slide-tip {
+      background: var(--bb-25);
+      border-left: 3px solid var(--bb-100);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 12px 16px;
+    }
+
+    .slide-tip__label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--bb-600);
+      margin-bottom: 4px;
+    }
+
+    .slide-tip p {
+      font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+      color: var(--bb-900);
+      margin: 0;
+    }
+
+    /* Slide callout inline */
+    .slide-callout-inline {
+      background: var(--amber-50);
+      border-left: 3px solid var(--amber-400);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 12px 16px;
+    }
+
+    .slide-callout-inline__label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber-900);
+      margin-bottom: 4px;
+    }
+
+    .slide-callout-inline p {
+      font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+      color: var(--amber-1000);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+<a href="index.html" class="back-link">← Back to Guide</a>
+
+<div class="swiper">
+  <div class="swiper-wrapper">
+
+    <!-- =====================================================
+         SLIDE 1: TITLE
+         ===================================================== -->
+    <div class="swiper-slide slide-title">
+      <p class="title-eyebrow">Yext Design Team · March 2026</p>
+      <h1>Claude Code<br>for Designers</h1>
+      <p class="title-sub">Planning Complex Projects with AI-Driven Markdown Workflows — A Practical Training Guide</p>
+      <p class="title-meta">Use ← → arrow keys or click to navigate &nbsp;·&nbsp; Keyboard: ←→ supported</p>
+    </div>
+
+    <!-- =====================================================
+         SLIDE 2: SECTION HEADER — What Is It?
+         ===================================================== -->
+    <div class="swiper-slide slide-section-header" data-num="01">
+      <p class="section-eyebrow">Section 01</p>
+      <h2>What Is<br>Claude Code?</h2>
+    </div>
+
+    <!-- =====================================================
+         SLIDE 3: AI in Your Terminal
+         ===================================================== -->
+    <div class="swiper-slide slide-content">
+      <div class="slide-header">
+        <div class="slide-section-label">What Is Claude Code</div>
+        <h2>AI in Your Terminal</h2>
+      </div>
+      <div class="slide-body">
+        <p>Claude Code is Anthropic's AI coding assistant that runs <strong>directly in a terminal</strong>. Unlike chat-based tools, it understands your entire project, reads and writes files, runs commands, and works through multi-step tasks autonomously — pausing to check in with you at key moments.</p>
+        <div class="slide-tip">
+          <div class="slide-tip__label">Why it matters for designers</div>
+          <p>You can plan a full feature, break it into tasks, and have the AI execute each one while you review the output at every stage. Think of it as a collaborative partner that needs your creative direction but handles the implementation details.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         SLIDE 4: SECTION HEADER — How It's Different
+         ===================================================== -->
+    <div class="swiper-slide slide-section-header" data-num="02">
+      <p class="section-eyebrow">Section 02</p>
+      <h2>How It's<br>Different</h2>
+    </div>
+
+    <!-- =====================================================
+         SLIDE 5: Tool Comparison
+         ===================================================== -->
+    <div class="swiper-slide slide-content">
+      <div class="slide-header">
+        <div class="slide-section-label">How It's Different</div>
+        <h2>Tool Comparison</h2>
+      </div>
+      <div class="slide-body">
+        <table class="slide-comparison-table" aria-label="Tool comparison">
+          <thead>
+            <tr><th>Tool</th><th>What It Does</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Lovable / v0</strong></td>
+              <td>Generate one-shot components from prompts. Great for quick prototypes.</td>
+            </tr>
+            <tr>
+              <td><strong>Figma Make</strong></td>
+              <td>Design-to-code within the Figma environment. Stays in the visual layer.</td>
+            </tr>
+            <tr class="highlight">
+              <td><strong>Claude Code ✦</strong></td>
+              <td>Plans, builds, debugs, and iterates across an entire project. You direct the strategy; it handles the execution.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         SLIDE 6: SECTION HEADER — Plan, Execute, Review
+         ===================================================== -->
+    <div class="swiper-slide slide-section-header" data-num="03">
+      <p class="section-eyebrow">Section 03</p>
+      <h2>Plan, Execute,<br>Review</h2>
+    </div>
+
+    <!-- =====================================================
+         SLIDE 7: The Three Phases
+         ===================================================== -->
+    <div class="swiper-slide slide-content">
+      <div class="slide-header">
+        <div class="slide-section-label">Plan, Execute, Review</div>
+        <h2>The Three Phases</h2>
+      </div>
+      <div class="slide-body">
+        <p>The single most important habit: <strong>plan before you build.</strong> The workflow that consistently produces the best results:</p>
+        <div class="slide-phase-cards">
+          <div class="slide-phase-card slide-phase-card--plan">
+            <div class="slide-phase-card__header">1. Plan</div>
+            <div class="slide-phase-card__body">
+              <div class="slide-phase-card__row">
+                <div class="slide-phase-card__label">You Do</div>
+                <div class="slide-phase-card__text">Describe the goal, constraints, and desired outcome</div>
+              </div>
+              <div class="slide-phase-card__row">
+                <div class="slide-phase-card__label">Claude Does</div>
+                <div class="slide-phase-card__text">Produces a detailed plan in a Markdown file</div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-phase-card slide-phase-card--execute">
+            <div class="slide-phase-card__header">2. Execute</div>
+            <div class="slide-phase-card__body">
+              <div class="slide-phase-card__row">
+                <div class="slide-phase-card__label">You Do</div>
+                <div class="slide-phase-card__text">Review the plan, give approval to proceed</div>
+              </div>
+              <div class="slide-phase-card__row">
+                <div class="slide-phase-card__label">Claude Does</div>
+                <div class="slide-phase-card__text">Implements each task, pausing at checkpoints</div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-phase-card slide-phase-card--review">
+            <div class="slide-phase-card__header">3. Review</div>
+            <div class="slide-phase-card__body">
+              <div class="slide-phase-card__row">
+                <div class="slide-phase-card__label">You Do</div>
+                <div class="slide-phase-card__text">Inspect output, give feedback, request changes</div>
+              </div>
+              <div class="slide-phase-card__row">
+                <div class="slide-phase-card__label">Claude Does</div>
+                <div class="slide-phase-card__text">Updates progress logs and iterates</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         SLIDE 8: KEY PRINCIPLE CALLOUT
+         ===================================================== -->
+    <div class="swiper-slide slide-callout">
+      <div>
+        <p class="callout-label">Key Principle</p>
+        <p class="callout-quote">Never let Claude start coding until you have reviewed and approved the plan.</p>
+        <p class="callout-attribution">The upfront planning saves hours of rework later. If a task touches more than 2–3 files or involves any architectural decisions, always start in Plan Mode.</p>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         SLIDE 9: SECTION HEADER — CLAUDE.md
+         ===================================================== -->
+    <div class="swiper-slide slide-section-header" data-num="04">
+      <p class="section-eyebrow">Section 04</p>
+      <h2>The<br>CLAUDE.md File</h2>
+    </div>
+
+    <!-- =====================================================
+         SLIDE 10: Persistent Context
+         ===================================================== -->
+    <div class="swiper-slide slide-content">
+      <div class="slide-header">
+        <div class="slide-section-label">The CLAUDE.md File</div>
+        <h2>Persistent Context</h2>
+      </div>
+      <div class="slide-body">
+        <p>Claude Code starts every session with <em>no memory</em> of the last one. <code>CLAUDE.md</code> is read automatically at session start — think of it as onboarding a new team member.</p>
+        <div class="slide-context-cards">
+          <div class="slide-context-card">
+            <div class="slide-context-card__num">1</div>
+            <div class="slide-context-card__label">WHY</div>
+            <div class="slide-context-card__text">What is this project for? A one-sentence purpose statement.</div>
+          </div>
+          <div class="slide-context-card">
+            <div class="slide-context-card__num">2</div>
+            <div class="slide-context-card__label">WHAT</div>
+            <div class="slide-context-card__text">Tech stack, key directories, and how the project is structured.</div>
+          </div>
+          <div class="slide-context-card">
+            <div class="slide-context-card__num">3</div>
+            <div class="slide-context-card__label">HOW</div>
+            <div class="slide-context-card__text">Commands to build, test, deploy. Naming conventions. Gotchas.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         SLIDE 11: Keep It Lean
+         ===================================================== -->
+    <div class="swiper-slide slide-content" style="background: var(--bb-25);">
+      <div class="slide-header">
+        <div class="slide-section-label">The CLAUDE.md File</div>
+        <h2>Keep It Lean</h2>
+      </div>
+      <div class="slide-body" style="flex-direction: row; align-items: flex-start; gap: 32px;">
+        <div class="slide-stat">
+          <div class="slide-stat__number">&lt;150</div>
+          <div class="slide-stat__label">lines — the recommended<br>maximum for CLAUDE.md</div>
+        </div>
+        <div style="flex: 1;">
+          <p>For each line, ask: <em>"Would removing this cause Claude to make mistakes?"</em> If not, cut it. Bloated files cause Claude to lose focus on the instructions that actually matter.</p>
+          <div class="slide-tip" style="margin-top: 12px;">
+            <div class="slide-tip__label">Generate a Starter File</div>
+            <p>Run <code>/init</code> in your project directory. Claude analyzes your codebase and produces a draft — then you refine it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         SLIDE 12: SECTION HEADER — Planning Files
+         ===================================================== -->
+    <div class="swiper-slide slide-section-header" data-num="05">
+      <p class="section-eyebrow">Section 05</p>
+      <h2>Markdown<br>Planning Files</h2>
+    </div>
+
+    <!-- =====================================================
+         SLIDE 13: plan.md
+         ===================================================== -->
+    <div class="swiper-slide slide-dark-code">
+      <div class="slide-header" style="background: var(--bb-600);">
+        <div class="slide-section-label">Markdown Planning Files</div>
+        <h2>plan.md — The Implementation Blueprint</h2>
+      </div>
+      <div class="slide-body">
+        <div class="code-block"># Implementation Plan: Blog Redesign
+
+## Goal
+Redesign the blog listing page with new card layout,
+category filters, and responsive grid.
+
+## Constraints
+- Must use existing design tokens from Tailwind config
+- Must maintain current URL structure for SEO
+- Mobile-first approach
+
+## Tasks
+- [ ] Task 1: Create BlogCard component
+- [ ] Task 2: Build CategoryFilter component
+- [ ] Task 3: Implement responsive grid layout
+- [ ] Task 4: Connect to CMS data source
+- [ ] Task 5: Add loading skeleton states
+- [ ] Task 6: Cross-browser testing and polish
+
+## Open Questions
+- Should filters persist in the URL as query params?
+- Fallback image for posts without a hero image?</div>
+        <p style="color: var(--bb-200); font-size: 0.8rem; margin-top: 8px;">Prompt: <em style="color: var(--bb-100);">"Create a plan.md for [feature]. Do NOT start coding yet."</em></p>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         SLIDE 14: progress.md
+         ===================================================== -->
+    <div class="swiper-slide slide-dark-code">
+      <div class="slide-header" style="background: var(--lagoon-600);">
+        <div class="slide-section-label">Markdown Planning Files</div>
+        <h2>progress.md — The Status Log</h2>
+      </div>
+      <div class="slide-body">
+        <div class="code-block"># Progress Log: Blog Redesign
+
+## Current Status: Task 2 of 6 in progress
+
+### Task 1: BlogCard Component  [COMPLETE]
+- Created src/components/BlogCard.tsx
+- Decision: Used aspect-ratio: 16/9 for card images
+- Responsive: stacks vertically on mobile
+
+### Task 2: CategoryFilter  [IN PROGRESS]
+- Created src/components/CategoryFilter.tsx
+- QUESTION: Should 'All' be a separate filter or
+  the default empty state?
+
+### Task 3–6: [NOT STARTED]
+
+## Decisions Log
+- Card images: 16:9 aspect ratio (approved by user)
+- Filter style: Pill buttons, not dropdown</div>
+        <p style="color: var(--lagoon-200); font-size: 0.8rem; margin-top: 8px;">Resuming: <em style="color: var(--lagoon-100);">"Read plan.md and progress.md. Continue from where we left off."</em></p>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         SLIDE 15: research.md
+         ===================================================== -->
+    <div class="swiper-slide slide-content">
+      <div class="slide-header" style="background: var(--amber-900);">
+        <div class="slide-section-label">Markdown Planning Files</div>
+        <h2>research.md — The Context Document</h2>
+      </div>
+      <div class="slide-body">
+        <p>For complex projects, have Claude research the existing codebase first and write findings to <code>research.md</code>. Review this <strong>before</strong> planning begins.</p>
+        <div class="slide-callout-inline">
+          <div class="slide-callout-inline__label">Why This Matters</div>
+          <p>If Claude's research is wrong, the plan will be wrong, and the implementation will be wrong. It's far cheaper to correct a misunderstanding in a Markdown file than to undo several files of code.</p>
+        </div>
+        <div class="slide-tip" style="margin-top: 12px;">
+          <div class="slide-tip__label">Prompt</div>
+          <p><em>"Before we plan anything, research how our codebase handles [topic]. Write findings to research.md. Do not create a plan or write any code yet."</em></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         SLIDE 16: SECTION HEADER — Checkpoint Workflow
+         ===================================================== -->
+    <div class="swiper-slide slide-section-header" data-num="06">
+      <p class="section-eyebrow">Section 06</p>
+      <h2>The Checkpoint<br>Workflow</h2>
+    </div>
+
+    <!-- =====================================================
+         SLIDE 17: Steps 1–4
+         ===================================================== -->
+    <div class="swiper-slide slide-content">
+      <div class="slide-header">
+        <div class="slide-section-label">Checkpoint Workflow</div>
+        <h2>Steps 1–4</h2>
+      </div>
+      <div class="slide-body">
+        <div class="slide-steps">
+          <div class="slide-step">
+            <div class="slide-step__num">1</div>
+            <div class="slide-step__text"><strong>Start with context.</strong> Open terminal. Claude reads <code>CLAUDE.md</code> automatically. Run <code>/init</code> for new projects.</div>
+          </div>
+          <div class="slide-step">
+            <div class="slide-step__num">2</div>
+            <div class="slide-step__text"><strong>Request a plan.</strong> "Create a plan.md for [feature]. Do not implement anything yet." Edit it directly.</div>
+          </div>
+          <div class="slide-step">
+            <div class="slide-step__num">3</div>
+            <div class="slide-step__text"><strong>Refine the plan.</strong> "I added notes to plan.md. Update the plan." Repeat 1–3 times until it matches your vision.</div>
+          </div>
+          <div class="slide-step">
+            <div class="slide-step__num">4</div>
+            <div class="slide-step__text"><strong>Approve and execute.</strong> "The plan is approved. Start Task 1. Pause for my review after each task."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         SLIDE 18: Steps 5–7 + Session Tips
+         ===================================================== -->
+    <div class="swiper-slide slide-content">
+      <div class="slide-header">
+        <div class="slide-section-label">Checkpoint Workflow</div>
+        <h2>Steps 5–7 + Session Tips</h2>
+      </div>
+      <div class="slide-body">
+        <div class="slide-steps" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="slide-step">
+            <div class="slide-step__num">5</div>
+            <div class="slide-step__text"><strong>Review at each checkpoint.</strong> Check files, read progress.md decisions, give feedback or approve.</div>
+          </div>
+          <div class="slide-step">
+            <div class="slide-step__num">6</div>
+            <div class="slide-step__text"><strong>Handle session breaks.</strong> Update progress.md, then "Read plan.md and progress.md. Continue from where we left off."</div>
+          </div>
+          <div class="slide-step">
+            <div class="slide-step__num">7</div>
+            <div class="slide-step__text"><strong>Wrap up.</strong> Final review, clean up temp files, ensure consistency.</div>
+          </div>
+        </div>
+        <div class="slide-callout-inline" style="margin-top: 12px;">
+          <div class="slide-callout-inline__label">Session Tips</div>
+          <p>Use <code>/clear</code> between features · <code>/compact</code> when context gets long · Commit after each task for safe rollback · One feature per session</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         SLIDE 19: SECTION HEADER — Prompts + Commands
+         ===================================================== -->
+    <div class="swiper-slide slide-section-header" data-num="07">
+      <p class="section-eyebrow">Section 07</p>
+      <h2>Prompts,<br>Commands &amp;<br>Pitfalls</h2>
+    </div>
+
+    <!-- =====================================================
+         SLIDE 20: Prompt Recipes
+         ===================================================== -->
+    <div class="swiper-slide slide-content">
+      <div class="slide-header">
+        <div class="slide-section-label">Prompt Recipes</div>
+        <h2>5 Ready-to-Use Prompts</h2>
+      </div>
+      <div class="slide-body">
+        <div class="slide-recipe-grid">
+          <div class="slide-recipe">
+            <div class="slide-recipe__title">Starting a New Feature</div>
+            <div class="slide-recipe__desc">"Create a plan.md… Do not implement anything until I approve the plan."</div>
+          </div>
+          <div class="slide-recipe">
+            <div class="slide-recipe__title">Resuming Work</div>
+            <div class="slide-recipe__desc">"Read plan.md and progress.md. Summarize where we left off. Wait for my go-ahead."</div>
+          </div>
+          <div class="slide-recipe">
+            <div class="slide-recipe__title">Reviewing &amp; Redirecting</div>
+            <div class="slide-recipe__desc">"I reviewed [component]. Two changes: 1) … 2) … Update and mark as revised in progress.md."</div>
+          </div>
+          <div class="slide-recipe">
+            <div class="slide-recipe__title">Research Before Planning</div>
+            <div class="slide-recipe__desc">"Research how our codebase handles [topic]. Write to research.md. No plan, no code yet."</div>
+          </div>
+          <div class="slide-recipe">
+            <div class="slide-recipe__title">Requesting a Checkpoint</div>
+            <div class="slide-recipe__desc">"Stop here. Update progress.md with everything done. I want to review before we continue."</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         SLIDE 21: Commands + Pitfalls
+         ===================================================== -->
+    <div class="swiper-slide slide-content">
+      <div class="slide-header">
+        <div class="slide-section-label">Reference</div>
+        <h2>Commands &amp; Common Pitfalls</h2>
+      </div>
+      <div class="slide-body">
+        <div class="slide-two-col">
+          <div>
+            <div class="slide-col-title">Essential Commands</div>
+            <table class="slide-mini-table">
+              <thead><tr><th>Command</th><th>Does</th></tr></thead>
+              <tbody>
+                <tr><td><code>/init</code></td><td>Generate starter CLAUDE.md</td></tr>
+                <tr><td><code>/clear</code></td><td>Reset conversation</td></tr>
+                <tr><td><code>/compact</code></td><td>Summarize context</td></tr>
+                <tr><td><code>Shift+Tab</code></td><td>Toggle Plan Mode</td></tr>
+                <tr><td><code>Esc</code></td><td>Interrupt Claude</td></tr>
+                <tr><td><code>#</code></td><td>Add note to CLAUDE.md</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <div class="slide-col-title">Common Pitfalls</div>
+            <table class="slide-mini-table" style="--swiper-theme-color: var(--amber-400);">
+              <thead><tr><th style="background: var(--amber-900);">Pitfall</th><th style="background: var(--amber-900);">Fix</th></tr></thead>
+              <tbody>
+                <tr><td>Skipping the plan</td><td>Start with "create a plan.md"</td></tr>
+                <tr><td>No checkpoints</td><td>Pause after each task</td></tr>
+                <tr><td>Vague prompts</td><td>Be specific with px, colors, states</td></tr>
+                <tr><td>Too much in CLAUDE.md</td><td>Keep under 150 lines</td></tr>
+                <tr><td>No commits between tasks</td><td>Commit after each task</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================
+         SLIDE 22: Exercise + Next Steps
+         ===================================================== -->
+    <div class="swiper-slide slide-content">
+      <div class="slide-header">
+        <div class="slide-section-label">Hands-On + Next Steps</div>
+        <h2>Exercise &amp; What's Next</h2>
+      </div>
+      <div class="slide-body">
+        <div class="slide-callout-inline">
+          <div class="slide-callout-inline__label">Exercise Scenario</div>
+          <p>Build a <strong>TeamProfileCard</strong> component — avatar, name, role, bio, social links — responsive, grid-ready. Use the full Plan → Execute → Review workflow.</p>
+        </div>
+        <div class="slide-mini-cards" style="margin-top: 14px;">
+          <div class="slide-mini-card">
+            <div class="slide-mini-card__title">Commit CLAUDE.md to Git</div>
+            <div class="slide-mini-card__text">Share context across the team, enable version history and branch-level instructions.</div>
+          </div>
+          <div class="slide-mini-card">
+            <div class="slide-mini-card__title">Custom Slash Commands</div>
+            <div class="slide-mini-card__text">Add Markdown prompts to <code>.claude/commands/</code>. Invoke with <code>/new-component HeroCard</code>.</div>
+          </div>
+          <div class="slide-mini-card">
+            <div class="slide-mini-card__title">Hierarchical CLAUDE.md</div>
+            <div class="slide-mini-card__text">Root + subdirectory files for <code>/frontend</code> or <code>/design-system</code> in larger codebases.</div>
+          </div>
+        </div>
+        <div class="slide-tip" style="margin-top: 14px;">
+          <div class="slide-tip__label">Full Reference</div>
+          <p>Browse the complete training guide at <code>index.html</code> for all content, code examples, and prompt recipes.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end .swiper-wrapper -->
+
+  <!-- Navigation -->
+  <div class="swiper-button-prev"></div>
+  <div class="swiper-button-next"></div>
+  <div class="swiper-pagination"></div>
+</div><!-- end .swiper -->
+
+<p class="key-hint">← → arrow keys to navigate</p>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  new Swiper('.swiper', {
+    loop: false,
+    keyboard: { enabled: true, onlyInViewport: true },
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    pagination: {
+      el: '.swiper-pagination',
+      type: 'fraction',
+    },
+    grabCursor: true,
+    speed: 300,
+  });
+</script>
+</body>
+</html>
